@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# 캐시·산출물
+output/
+logs/
+*.log
+submission.csv
+
+# IDE
+.vscode/
+.idea/
+
+# 개인 환경
+.env
+.env.local
+
+# 대회 데이터 (당일 배포, 외부 공개 금지)
+distribution/corpus/*
+distribution/test_suite/*
+!distribution/corpus/.gitkeep
+!distribution/test_suite/.gitkeep

@@ -1,0 +1,33 @@
+# ── 필수 패키지 (반드시 설치) ───────────────────────────────────────────
+pandas>=2.0.0          # submission.csv 생성 및 검증 (validator, upstage_tracker)
+cryptography>=42.0.0   # AES-256-GCM 복호화 (decryptor.py)
+
+# ── PDF 파싱 ─────────────────────────────────────────────────────────────
+pypdf>=4.0.0            # 텍스트 레이어 추출, 경량
+pdfplumber>=0.10.0      # 표·레이아웃 추출 (Phase 1 패치 — 회사 문서 표 행 단위 추출)
+# (Upstage Document Parse API 사용 시 별도 설치 불필요)
+
+# ── 청킹 / 검색 (Phase 1) ────────────────────────────────────────────────
+tiktoken>=0.7.0         # cl100k_base 기반 500-token chunking
+rank_bm25>=0.2.2        # BM25Okapi keyword retrieval
+
+# ── Phase 3 reranker (cross-encoder 재정렬) ─────────────────────────────
+sentence-transformers>=3.0.0   # BAAI/bge-reranker-v2-m3 CrossEncoder 로 직사용
+                               # (FlagEmbedding 은 transformers≥4.50 비호환 + ir-datasets→zlib-state C 컴파일 끌고 옴)
+
+# ── Vector DB ────────────────────────────────────────────────────────────
+faiss-cpu>=1.7.4        # Phase 2 dense retrieval (IndexFlatIP, 4096-dim)
+# chromadb>=0.4.0       # 외부 VectorDB 는 네트워크 RTT 추가, latency 페널티
+# pinecone-client>=3.0.0
+
+# ── 검색 및 임베딩 ───────────────────────────────────────────────────────
+# scikit-learn>=1.4.0   # TF-IDF 기반 검색 (임베딩 없이 간단 구현 시)
+# numpy>=1.26.0
+
+# ── RAG 프레임워크 (선택) ────────────────────────────────────────────────
+# langchain>=0.2.0
+# llama-index>=0.10.0
+
+# ── LLM API (Upstage 외 다른 API 사용 시) ───────────────────────────────
+# openai>=1.0.0         # OpenAI / Upstage Solar (OpenAI 호환)
+# anthropic>=0.25.0     # Anthropic Claude
